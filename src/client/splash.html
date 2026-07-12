@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Biome</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    
+    body {
+      background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+      color: white;
+      font-family: 'Courier New', monospace;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      overflow: hidden;
+    }
+    
+    .container {
+      text-align: center;
+      padding: 40px;
+      max-width: 400px;
+    }
+    
+    .logo {
+      font-size: 64px;
+      margin-bottom: 20px;
+    }
+    
+    .title {
+      font-size: 48px;
+      color: #7CB342;
+      margin-bottom: 10px;
+      font-weight: bold;
+    }
+    
+    .subtitle {
+      font-size: 18px;
+      color: #888888;
+      margin-bottom: 40px;
+    }
+    
+    .play-button {
+      background: #FF4500;
+      color: white;
+      border: none;
+      padding: 16px 48px;
+      font-size: 24px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.3s;
+      font-family: inherit;
+    }
+    
+    .play-button:hover {
+      background: #FF5722;
+      transform: scale(1.05);
+    }
+    
+    .features {
+      margin-top: 40px;
+      text-align: left;
+    }
+    
+    .feature {
+      display: flex;
+      align-items: center;
+      margin-bottom: 16px;
+      color: #aaaaaa;
+      font-size: 14px;
+    }
+    
+    .feature-icon {
+      margin-right: 12px;
+      font-size: 20px;
+    }
+    
+    .daily-info {
+      margin-top: 30px;
+      padding: 16px;
+      background: rgba(255,255,255,0.1);
+      border-radius: 8px;
+    }
+    
+    .daily-label {
+      font-size: 12px;
+      color: #888888;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+    
+    .daily-difficulty {
+      font-size: 20px;
+      color: #7CB342;
+      margin-top: 8px;
+    }
+    
+    .streak {
+      margin-top: 16px;
+      font-size: 16px;
+      color: #E8A87C;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="logo">🌿</div>
+    <div class="title">BIOME</div>
+    <div class="subtitle">Grow the perfect ecosystem</div>
+    
+    <button class="play-button" onclick="play()">▶ PLAY</button>
+    
+    <div class="features">
+      <div class="feature">
+        <span class="feature-icon">☀️</span>
+        <span>Daily ecological puzzles</span>
+      </div>
+      <div class="feature">
+        <span class="feature-icon">🌱</span>
+        <span>6 unique organisms</span>
+      </div>
+      <div class="feature">
+        <span class="feature-icon">🏆</span>
+        <span>Compete on leaderboards</span>
+      </div>
+      <div class="feature">
+        <span class="feature-icon">🔥</span>
+        <span>Build daily streaks</span>
+      </div>
+    </div>
+    
+    <div class="daily-info">
+      <div class="daily-label">Today's Challenge</div>
+      <div class="daily-difficulty" id="difficulty">Loading...</div>
+      <div class="streak" id="streak">Start your first game!</div>
+    </div>
+  </div>
+  
+  <script>
+    // Load daily info
+    fetch('/api/daily')
+      .then(r => r.json())
+      .then(data => {
+        const difficulty = data.puzzle?.difficulty || 'meadow';
+        document.getElementById('difficulty').textContent = 
+          difficulty.charAt(0).toUpperCase() + difficulty.slice(1);
+        
+        const streak = data.userStats?.streak || 0;
+        if (streak > 0) {
+          document.getElementById('streak').textContent = `🔥 ${streak} day streak`;
+        }
+      })
+      .catch(() => {
+        document.getElementById('difficulty').textContent = 'Meadow';
+      });
+    
+    function play() {
+      // Request expanded mode and launch game
+      if (window.reddit?.requestExpandedMode) {
+        window.reddit.requestExpandedMode();
+      } else {
+        // Fallback for testing
+        window.location.href = '/game.html';
+      }
+    }
+  </script>
+</body>
+</html>
