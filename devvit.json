@@ -5,7 +5,7 @@
   "version": "0.1.0",
   "entrypoints": {
     "client": "./dist/client/index.html",
-    "server": "./dist/server/index.js"
+    "server": "./dist/server/server/index.js"
   },
   "menuItems": [
     {
