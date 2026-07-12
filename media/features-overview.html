@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { background: #1a1a2e; display: flex; justify-content: center; align-items: center; min-height: 100vh; font-family: 'Courier New', monospace; }
+  .card { width: 900px; height: 600px; background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%); border-radius: 16px; padding: 40px; display: flex; flex-direction: column; position: relative; }
+  .title { color: #7CB342; font-size: 28px; font-weight: bold; margin-bottom: 30px; text-align: center; }
+  .features { display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px; flex: 1; }
+  .feature { background: rgba(255,255,255,0.05); border-radius: 12px; padding: 24px; text-align: center; }
+  .feature-icon { font-size: 48px; margin-bottom: 12px; }
+  .feature-title { color: #FFD93D; font-size: 16px; font-weight: bold; margin-bottom: 8px; }
+  .feature-desc { color: #888; font-size: 13px; line-height: 1.4; }
+  .organisms { display: flex; justify-content: center; gap: 20px; margin-top: 20px; padding-top: 20px; border-top: 1px solid #333; }
+  .org { text-align: center; }
+  .org-icon { font-size: 32px; }
+  .org-name { color: #aaa; font-size: 11px; margin-top: 4px; }
+</style>
+</head>
+<body>
+<div class="card">
+  <div class="title">🌿 Why Biome is Retentive</div>
+  <div class="features">
+    <div class="feature">
+      <div class="feature-icon">📅</div>
+      <div class="feature-title">Daily Challenge</div>
+      <div class="feature-desc">Same puzzle for all players every day. Compete on leaderboards and compare strategies.</div>
+    </div>
+    <div class="feature">
+      <div class="feature-icon">🔥</div>
+      <div class="feature-title">Streak System</div>
+      <div class="feature-desc">Build consecutive day streaks. Unlock cosmetic rewards at 3, 7, 14, and 30 days.</div>
+    </div>
+    <div class="feature">
+      <div class="feature-icon">🤝</div>
+      <div class="feature-title">Symbiosis</div>
+      <div class="feature-desc">Place organisms next to compatible neighbors for bonus points. Strategic depth in every tile.</div>
+    </div>
+    <div class="feature">
+      <div class="feature-icon">📊</div>
+      <div class="feature-title">Progression</div>
+      <div class="feature-desc">Earn XP, level up, unlock new organism variants and achievement badges.</div>
+    </div>
+    <div class="feature">
+      <div class="feature-icon">📤</div>
+      <div class="feature-title">Share & Remix</div>
+      <div class="feature-desc">Share your biome as a Reddit post. Others can remix and try to beat your score.</div>
+    </div>
+    <div class="feature">
+      <div class="feature-icon">🏆</div>
+      <div class="feature-title">Leaderboards</div>
+      <div class="feature-desc">Daily and all-time rankings. Compete to be the top ecosystem builder.</div>
+    </div>
+  </div>
+  <div class="organisms">
+    <div class="org"><div class="org-icon">🌻</div><div class="org-name">Sunflower</div></div>
+    <div class="org"><div class="org-icon">🌲</div><div class="org-name">Pine Tree</div></div>
+    <div class="org"><div class="org-icon">🍄</div><div class="org-name">Mushroom</div></div>
+    <div class="org"><div class="org-icon">🌊</div><div class="org-name">Lily Pad</div></div>
+    <div class="org"><div class="org-icon">🌵</div><div class="org-name">Cactus</div></div>
+    <div class="org"><div class="org-icon">🌿</div><div class="org-name">Fern</div></div>
+  </div>
+</div>
+</body>
+</html>

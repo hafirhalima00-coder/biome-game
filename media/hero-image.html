@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { background: #1a1a2e; display: flex; justify-content: center; align-items: center; min-height: 100vh; font-family: 'Courier New', monospace; }
+  .card { width: 900px; height: 600px; background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%); border-radius: 16px; padding: 40px; display: flex; flex-direction: column; align-items: center; justify-content: center; position: relative; overflow: hidden; }
+  .card::before { content: ''; position: absolute; top: -50%; left: -50%; width: 200%; height: 200%; background: radial-gradient(circle, rgba(124,179,66,0.1) 0%, transparent 50%); }
+  .logo { font-size: 80px; margin-bottom: 10px; position: relative; }
+  .title { font-size: 64px; color: #7CB342; font-weight: bold; position: relative; letter-spacing: 8px; }
+  .subtitle { font-size: 24px; color: #888; margin-top: 10px; position: relative; }
+  .tagline { font-size: 18px; color: #FFD93D; margin-top: 30px; position: relative; padding: 10px 20px; border: 2px solid #FFD93D; border-radius: 8px; }
+  .grid-preview { display: grid; grid-template-columns: repeat(6, 40px); gap: 4px; margin-top: 30px; position: relative; }
+  .tile { width: 40px; height: 40px; border-radius: 4px; display: flex; align-items: center; justify-content: center; font-size: 18px; }
+  .sunlit { background: #FFD93D; }
+  .shaded { background: #6B705C; }
+  .wet { background: #5B9BD5; }
+  .dry { background: #E8A87C; }
+  .fertile { background: #7CB342; }
+  .rocky { background: #8D8D8D; }
+</style>
+</head>
+<body>
+<div class="card">
+  <div class="logo">🌿</div>
+  <div class="title">BIOME</div>
+  <div class="subtitle">Grow the perfect ecosystem</div>
+  <div class="grid-preview">
+    <div class="tile sunlit">🌻</div>
+    <div class="tile shaded">🌑</div>
+    <div class="tile wet">💧</div>
+    <div class="tile fertile">🌿</div>
+    <div class="tile sunlit">☀️</div>
+    <div class="tile rocky">🪨</div>
+    <div class="tile dry">🏜️</div>
+    <div class="tile fertile">🌲</div>
+    <div class="tile shaded">🌑</div>
+    <div class="tile wet">💧</div>
+    <div class="tile dry">🏜️</div>
+    <div class="tile fertile">🍄</div>
+    <div class="tile wet">💧</div>
+    <div class="tile sunlit">🌻</div>
+    <div class="tile rocky">🪨</div>
+    <div class="tile dry">🏜️</div>
+    <div class="tile fertile">🌊</div>
+    <div class="tile shaded">🌑</div>
+    <div class="tile fertile">🌿</div>
+    <div class="tile dry">🏜️</div>
+    <div class="tile wet">💧</div>
+    <div class="tile sunlit">🌵</div>
+    <div class="tile shaded">🌑</div>
+    <div class="tile fertile">🌲</div>
+    <div class="tile sunlit">🌻</div>
+    <div class="tile fertile">🍄</div>
+    <div class="tile dry">🏜️</div>
+    <div class="tile shaded">🌑</div>
+    <div class="tile wet">💧</div>
+    <div class="tile fertile">🌿</div>
+    <div class="tile rocky">🪨</div>
+    <div class="tile wet">🌊</div>
+    <div class="tile fertile">🌵</div>
+    <div class="tile sunlit">🌻</div>
+    <div class="tile dry">🏜️</div>
+    <div class="tile shaded">🌑</div>
+  </div>
+  <div class="tagline">Daily ecological puzzles • 6 organisms • Infinite strategy</div>
+</div>
+</body>
+</html>

@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { background: #1a1a2e; display: flex; justify-content: center; align-items: center; min-height: 100vh; font-family: 'Courier New', monospace; }
+  .game { width: 400px; height: 700px; background: #1a1a2e; border-radius: 16px; padding: 20px; position: relative; border: 2px solid #333; }
+  .header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px; }
+  .game-title { color: #7CB342; font-size: 18px; font-weight: bold; }
+  .stats { display: flex; gap: 15px; }
+  .stat { text-align: center; }
+  .stat-label { color: #888; font-size: 10px; text-transform: uppercase; }
+  .stat-value { color: #FFD93D; font-size: 16px; font-weight: bold; }
+  .stat-value.streak { color: #E8A87C; }
+  .stat-value.turn { color: #5B9BD5; }
+  .grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 4px; margin-bottom: 20px; }
+  .tile { aspect-ratio: 1; border-radius: 4px; display: flex; align-items: center; justify-content: center; font-size: 20px; position: relative; }
+  .tile.highlighted { box-shadow: 0 0 0 2px #FFD93D; }
+  .tile.sunlit { background: #FFD93D; }
+  .tile.shaded { background: #6B705C; }
+  .tile.wet { background: #5B9BD5; }
+  .tile.dry { background: #E8A87C; }
+  .tile.fertile { background: #7CB342; }
+  .tile.rocky { background: #8D8D8D; }
+  .hand { display: flex; gap: 10px; justify-content: center; margin-bottom: 20px; }
+  .card { width: 80px; height: 100px; background: #333; border-radius: 8px; display: flex; flex-direction: column; align-items: center; justify-content: center; border: 2px solid transparent; }
+  .card.selected { border-color: #FFD93D; background: #444; }
+  .card-icon { font-size: 28px; }
+  .card-points { color: #FFD93D; font-size: 12px; margin-top: 4px; }
+  .card-name { color: #888; font-size: 10px; }
+  .feedback { text-align: center; color: #FFD93D; font-size: 14px; margin-bottom: 15px; }
+  .organisms-placed { display: flex; gap: 4px; justify-content: center; flex-wrap: wrap; }
+  .placed { width: 24px; height: 24px; background: #444; border-radius: 4px; display: flex; align-items: center; justify-content: center; font-size: 14px; }
+</style>
+</head>
+<body>
+<div class="game">
+  <div class="header">
+    <div class="game-title">🌿 BIOME</div>
+    <div class="stats">
+      <div class="stat">
+        <div class="stat-label">Score</div>
+        <div class="stat-value">18</div>
+      </div>
+      <div class="stat">
+        <div class="stat-label">Streak</div>
+        <div class="stat-value streak">🔥 7</div>
+      </div>
+      <div class="stat">
+        <div class="stat-label">Turn</div>
+        <div class="stat-value turn">3/6</div>
+      </div>
+    </div>
+  </div>
+  
+  <div class="grid">
+    <div class="tile sunlit">🌻</div>
+    <div class="tile shaded">🌑</div>
+    <div class="tile wet">💧</div>
+    <div class="tile fertile highlighted">🌲</div>
+    <div class="tile sunlit">☀️</div>
+    <div class="tile rocky">🪨</div>
+    <div class="tile dry">🏜️</div>
+    <div class="tile fertile highlighted">🍄</div>
+    <div class="tile shaded">🌑</div>
+    <div class="tile wet">💧</div>
+    <div class="tile dry">🏜️</div>
+    <div class="tile fertile">🌿</div>
+    <div class="tile wet">💧</div>
+    <div class="tile sunlit highlighted">🌵</div>
+    <div class="tile rocky">🪨</div>
+    <div class="tile dry">🏜️</div>
+    <div class="tile fertile">🌊</div>
+    <div class="tile shaded">🌑</div>
+    <div class="tile fertile">🌿</div>
+    <div class="tile dry">🏜️</div>
+    <div class="tile wet">💧</div>
+    <div class="tile sunlit">☀️</div>
+    <div class="tile shaded">🌑</div>
+    <div class="tile fertile">🌲</div>
+    <div class="tile sunlit">🌻</div>
+    <div class="tile fertile">🍄</div>
+    <div class="tile dry">🏜️</div>
+    <div class="tile shaded">🌑</div>
+    <div class="tile wet">💧</div>
+    <div class="tile fertile">🌿</div>
+    <div class="tile rocky">🪨</div>
+    <div class="tile wet">🌊</div>
+    <div class="tile fertile">🌵</div>
+    <div class="tile sunlit">☀️</div>
+    <div class="tile dry">🏜️</div>
+    <div class="tile shaded">🌑</div>
+  </div>
+  
+  <div class="hand">
+    <div class="card selected">
+      <div class="card-icon">🌻</div>
+      <div class="card-points">3 pts</div>
+      <div class="card-name">Sunflower</div>
+    </div>
+    <div class="card">
+      <div class="card-icon">🌲</div>
+      <div class="card-points">4 pts</div>
+      <div class="card-name">Pine Tree</div>
+    </div>
+    <div class="card">
+      <div class="card-icon">🍄</div>
+      <div class="card-points">3 pts</div>
+      <div class="card-name">Mushroom</div>
+    </div>
+  </div>
+  
+  <div class="feedback">✨ Perfect Placement! +1 bonus</div>
+  
+  <div class="organisms-placed">
+    <div class="placed">🌻</div>
+    <div class="placed">🌲</div>
+    <div class="placed">🍄</div>
+  </div>
+</div>
+</body>
+</html>
